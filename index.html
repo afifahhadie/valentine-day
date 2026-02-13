@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ada lah pokoknya</title>
+  <!-- fonts & base -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.4s ease, color 0.2s, border-color 0.3s;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fff0f3;  /* soft base */
+      color: #a05a6e;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem 2rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* dark mode class on body */
+    body.dark {
+      background-color: #3f2b3a;
+      color: #fbc1cb;
+    }
+    body.dark .card, body.dark .letter-body, body.dark .quiz-card, body.dark .music-bar, body.dark .counter-box {
+      background: rgba(70, 40, 60, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid #d98f9c;
+      color: #ffe2e7;
+    }
+    body.dark .envelope {
+      background: #a3546c;
+    }
+
+    /* floating hearts & sparkles background */
+    #floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .heart-float {
+      position: absolute;
+      font-size: 1.8rem;
+      opacity: 0.4;
+      color: #ffa5b9;
+      animation: floatUp 12s infinite ease-in;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0.1; }
+      100% { transform: translateY(-10vh) rotate(20deg); opacity: 0.6; }
+    }
+
+    /* sparkles (small overlays) */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffcfcf;
+      box-shadow: 0 0 12px #ff9eb5;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.7;
+      animation: sparkleTwinkle 3s infinite alternate;
+    }
+    @keyframes sparkleTwinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* main container relative to appear above bg */
+    .wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      width: 100%;
+    }
+
+    /* cards & UI */
+    .card {
+      background: rgba(255, 245, 245, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      padding: 2rem 2rem;
+      box-shadow: 0 25px 35px -8px rgba(240, 120, 140, 0.3);
+      border: 2px solid #ffd9e2;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 4.5rem;
+      line-height: 1.1;
+      color: #ff87a2;
+      text-shadow: 0 5px 15px #ffb6c9;
+      animation: fadeInPop 1.4s;
+    }
+    body.dark h1 { color: #ffc2d9; }
+
+    .sub {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-top: -0.5rem;
+    }
+
+    /* big heart button */
+    .heart-btn {
+      background: #ffb3c6;
+      border: none;
+      font-size: 2.5rem;
+      padding: 0.8rem 2.8rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      box-shadow: 0 12px 0 #b35f77, 0 10px 25px #ffa5b9;
+      cursor: pointer;
+      transition: 0.1s ease;
+      margin: 1.5rem 0 0.5rem;
+      animation: bounce 3s infinite;
+    }
+    .heart-btn:hover { transform: translateY(-5px); box-shadow: 0 17px 0 #b35f77, 0 15px 30px #f28b9f; }
+    .heart-btn:active { transform: translateY(7px); box-shadow: 0 5px 0 #b35f77; }
+
+    @keyframes bounce { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-8px); }}
+
+    /* grid layout */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .item {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 1.8rem 1rem;
+      box-shadow: 0 15px 25px #ffd0dc;
+      border: 1px solid white;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    body.dark .item { background: #523b47; border-color: #e7a1b1; }
+
+    h2 { font-size: 1.7rem; margin-bottom: 0.5rem; color: #d96f8b; }
+    .counter-number { font-size: 3.5rem; font-weight: 700; margin: 0.2rem; }
+
+    .btn-pink {
+      background: #ffa7b9;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #4d2e38;
+      box-shadow: 0 5px 0 #ac5b71;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .btn-pink:active { transform: translateY(5px); box-shadow: none; }
+
+    /* love letter envelope */
+    .envelope {
+      background: #ffb8ca;
+      width: 200px;
+      height: 130px;
+      margin: 0 auto 10px;
+      border-radius: 20px 20px 15px 15px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 12px 0 #d47a95;
+      transition: 0.2s;
+    }
+    .envelope:before {
+      content: "✉️";
+      font-size: 4rem;
+      position: absolute;
+      top: 20px;
+      left: 65px;
+    }
+    .envelope.open:before { content: "💌"; font-size: 4.2rem; left: 60px; }
+    .letter-body {
+      max-height: 0;
+      overflow: hidden;
+      background: #fff0f5;
+      border-radius: 30px;
+      margin-top: 0.8rem;
+      padding: 0 1rem;
+      transition: max-height 0.6s ease, padding 0.4s;
+      color: #a54f6b;
+      border: 2px solid #ffbfd4;
+    }
+    .letter-body.show { max-height: 200px; padding: 1.5rem 1rem; }
+
+    /* music bar */
+    .music-bar {
+      background: #ffdbe6;
+      border-radius: 60px;
+      padding: 0.7rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 1rem 0;
+    }
+    .toggle-music { font-size: 2rem; background: none; border: none; cursor: pointer; }
+
+    /* quiz no btn moves */
+    .quiz-card { background: #ffe3ec; border-radius: 40px; padding: 1.4rem; position: relative; }
+    .btn-yes { background: #fd94b2; font-size: 2rem; padding: 0.7rem 3rem; border: none; border-radius: 40px; margin: 0.5rem; }
+    .btn-no { background: #f4a3b5; font-size: 2rem; padding: 0.7rem 2.5rem; border-radius: 40px; border: none; position: relative; transition: 0.1s; }
+    .btn-no:hover { transform: translateX(200px) rotate(5deg); background: #e27e9b; }
+
+    /* timer numbers */
+    .timer { font-size: 2.6rem; letter-spacing: 6px; font-weight: 600; }
+
+    /* surprise popup */
+    .surprise-popup {
+      position: fixed;
+      bottom: 30px;
+      right: 20px;
+      background: #ffb6cf;
+      padding: 1.2rem 2rem;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px hotpink;
+      font-size: 1.5rem;
+      font-weight: 700;
+      transform: scale(0);
+      transition: transform 0.3s;
+      z-index: 200;
+    }
+    .surprise-popup.show { transform: scale(1); }
+
+    /* dark mode toggle */
+    .dark-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #ffe4ed;
+      border: 2px solid #ff95aa;
+      border-radius: 50px;
+      padding: 0.5rem 1rem;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 300;
+    }
+
+    /* heart trail */
+    .trail-heart {
+      position: fixed;
+      font-size: 1.8rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fadeAway 1s forwards;
+    }
+    @keyframes fadeAway { 0%{ opacity:1; transform:scale(1); } 100%{ opacity:0; transform:scale(2.5) translateY(-30px); }}
+
+    /* loading screen heart */
+    #loading-heartscreen {
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: #ffdae5;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 10000;
+      transition: opacity 0.6s;
+      font-size: 5rem;
+      flex-direction: column;
+    }
+    .loading-heart { animation: heartbeat 1.2s infinite; }
+    @keyframes heartbeat { 0% { transform: scale(1); } 30% { transform: scale(1.3); } 50% { transform: scale(1.1); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+    /* responsive */
+    @media (max-width: 650px) { h1{font-size:3rem;} .features-grid{grid-template-columns:1fr;} }
+
+    /* misc fade */
+    .fade-in { animation: fadeIn 1.4s; }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+    /* =========================
+   RESPONSIVE IMPROVEMENT
+   ========================= */
+
+/* tablet */
+@media (max-width: 900px) {
+  .wrapper {
+    padding: 0 1rem;
+  }
+
+  h1 {
+    font-size: 3.2rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .item {
+    padding: 1.2rem;
+  }
+}
+
+/* mobile */
+@media (max-width: 600px) {
+
+  body {
+    padding: 1rem 0.8rem 2rem;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  .sub {
+    font-size: 1rem;
+    letter-spacing: 1px;
+  }
+
+  .card {
+    border-radius: 25px;
+    padding: 1.2rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .item {
+    border-radius: 20px;
+    padding: 1.2rem 0.8rem;
+  }
+
+  .counter-number {
+    font-size: 2.4rem;
+  }
+
+  .btn-pink,
+  .btn-yes,
+  .btn-no {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 0.8rem;
+  }
+
+  .heart-btn {
+    font-size: 1.5rem;
+    padding: 0.7rem 1.8rem;
+  }
+
+  .music-bar {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .dark-toggle {
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .surprise-popup {
+    right: 10px;
+    left: 10px;
+    bottom: 20px;
+    text-align: center;
+    font-size: 1rem;
+    padding: 1rem;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- loading screen -->
+  <div id="loading-heartscreen">
+    <span class="loading-heart">❤️‍🔥</span>
+    <span style="font-family: Sacramento; font-size: 3rem; color:#ad4d6c;">loading love...</span>
+  </div>
+
+  <!-- floating hearts bg (js filled) -->
+  <div id="floating-hearts"></div>
+
+  <!-- dark mode toggle -->
+  <div class="dark-toggle" id="darkToggle">🌙 pink dark</div>
+
+  <!-- surprise popup container -->
+  <div class="surprise-popup" id="surprisePopup">💖 You are loved!</div>
+
+  <div class="wrapper">
+    <!-- landing card -->
+    <div class="card fade-in" style="text-align: center;">
+      <h1>Happy Valentine’s Day 💖</h1>
+      <div class="sub">made with Afifah’s love</div>
+      <button class="heart-btn" id="mainHeartBtn">Klik ini sebelum mulai!</button>
+    </div>
+
+    <!-- features grid -->
+    <div class="features-grid">
+      <!-- 1. Love counter -->
+      <div class="item">
+        <h2>❤️ My love infinity?</h2>
+        <div class="counter-number" id="loveCounterDisplay">♾️</div>
+        <button class="btn-pink" id="loveCounterBtn">How much I love you?</button>
+        <p id="cuteMessage" style="margin-top:0.5rem; font-style:italic;">Infinity ♾️</p>
+      </div>
+
+      <!-- 2. Love letter -->
+      <div class="item">
+        <h2>💌 love letter aku</h2>
+        <div class="envelope" id="envelope"></div>
+        <div class="letter-body" id="letterBody">gimana? lucuwww kan? mas sayang aku ga sih 😤</div>
+      </div>
+
+      <!-- 5. cute quiz -->
+      <div class="item quiz-card">
+        <h2>💕 jujur ya, mas sayang aku ga sih?</h2>
+        <button class="btn-yes" id="quizYes">YES</button>
+        <button class="btn-no" id="quizNo">NO</button>
+        <div id="celebrationMsg" style="margin-top:1rem; font-size:1.4rem;"></div>
+      </div>
+
+      <!-- 7. placeholder for surprise popup (js controlled) -->
+      <!-- 8. dark mode toggle already above -->
+    </div>
+
+    <!-- tiny bonus heart cursor trail (will be done via js) -->
+  </div>
+
+  <script>
+    (function() {
+      // fade out loading screen
+      window.addEventListener('load', function() {
+        document.getElementById('loading-heartscreen').style.opacity = '0';
+        setTimeout(() => {
+          document.getElementById('loading-heartscreen').style.display = 'none';
+        }, 700);
+      });
+
+      // ---------- floating hearts background ----------
+      const heartsContainer = document.getElementById('floating-hearts');
+      for (let i = 0; i < 28; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart-float';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.animationDuration = (8 + Math.random() * 15) + 's';
+        heart.style.fontSize = (1 + Math.random() * 3) + 'rem';
+        heart.style.opacity = 0.2 + Math.random() * 0.4;
+        heart.style.animationDelay = -Math.random() * 10 + 's';
+        heartsContainer.appendChild(heart);
+      }
+      // sparkles
+      for (let i=0; i<12; i++) {
+        let sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.left = Math.random()*100 + '%';
+        sp.style.top = Math.random()*100 + '%';
+        sp.style.animationDelay = Math.random()*3 + 's';
+        document.body.appendChild(sp);
+      }
+
+      // heart cursor trail
+      document.addEventListener('mousemove', (e) => {
+        let trail = document.createElement('div');
+        trail.className = 'trail-heart';
+        trail.innerHTML = '❤️';
+        trail.style.left = e.pageX - 20 + 'px';
+        trail.style.top = e.pageY - 20 + 'px';
+        document.body.appendChild(trail);
+        setTimeout(() => trail.remove(), 900);
+      });
+
+      // ---------- LOVE COUNTER ----------
+      let counter = 0;
+      const counterDisplay = document.getElementById('loveCounterDisplay');
+      const cuteMsg = document.getElementById('cuteMessage');
+      const messages = ["Infinity ♾️", "More than yesterday", "Forever & Always", "to the moon 🌙", "love u more and more ✨"];
+      document.getElementById('loveCounterBtn').addEventListener('click', () => {
+        let increment = Math.floor(Math.random() * 50) + 10;
+        counter += increment;
+        if (counter > 999) counter = 999;
+        counterDisplay.innerText = counter;
+        let randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        cuteMsg.innerText = randomMsg;
+        // heart confetti simple
+        for (let i=0; i<6; i++) {
+          let conf = document.createElement('div');
+          conf.className = 'trail-heart';
+          conf.innerHTML = '💖';
+          conf.style.left = (window.scrollX + Math.random() * 200) + 'px';
+          conf.style.top = (window.scrollY + Math.random() * 200) + 'px';
+          document.body.appendChild(conf);
+          setTimeout(() => conf.remove(), 1000);
+        }
+      });
+
+      // envelope open
+      const envelope = document.getElementById('envelope');
+      const letterBody = document.getElementById('letterBody');
+      envelope.addEventListener('click', () => {
+        envelope.classList.toggle('open');
+        letterBody.classList.toggle('show');
+      });
+
+      // quiz YES NO
+      const quizYes = document.getElementById('quizYes');
+      const quizNo = document.getElementById('quizNo');
+      const celebrationMsg = document.getElementById('celebrationMsg');
+      quizYes.addEventListener('click', () => {
+        celebrationMsg.innerHTML = '💖Yeay! mas sayang aku💖';
+        for (let i=0; i<30; i++) {
+          let conf = document.createElement('div');
+          conf.className = 'trail-heart';
+          conf.innerHTML = '💗';
+          conf.style.left = (window.scrollX + 200 + Math.random() * 300) + 'px';
+          conf.style.top = (window.scrollY + 200 + Math.random() * 300) + 'px';
+          document.body.appendChild(conf);
+          setTimeout(() => conf.remove(), 1500);
+        }
+      });
+      quizNo.addEventListener('mouseover', (e) => {
+        let x = Math.random() * 400 - 200;
+        let y = Math.random() * 200 - 100;
+        quizNo.style.transform = `translate(${x}px, ${y}px)`;
+      });
+
+      // surprise popup random
+      const surprisePopup = document.getElementById('surprisePopup');
+      const messagesPopup = ["love buat mas 💕", "peyuk buat mas 🤗", "kiss buat mas 😚", "aku buat mas ❤️", "semuanya buat mas 😍"];
+      setInterval(() => {
+        surprisePopup.innerText = messagesPopup[Math.floor(Math.random() * messagesPopup.length)];
+        surprisePopup.classList.add('show');
+        setTimeout(() => surprisePopup.classList.remove('show'), 2500);
+      }, 5500);
+
+      // dark mode toggle
+      const darkToggle = document.getElementById('darkToggle');
+      darkToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        darkToggle.innerText = document.body.classList.contains('dark') ? '🌸 pink light' : '🌙 pink dark';
+      });
+
+      // main heart button "click me" – just fun
+      document.getElementById('mainHeartBtn').addEventListener('click', () => {
+        alert('Hi sayang! dah sayang aku belum?💖');
+        // confetti
+        for (let i=0;i<20;i++) {
+          let conf = document.createElement('div');
+          conf.className = 'trail-heart';
+          conf.innerHTML = '💘';
+          conf.style.left = (window.scrollX + 300 + Math.random()*300) + 'px';
+          conf.style.top = (window.scrollY + 200) + 'px';
+          document.body.appendChild(conf);
+          setTimeout(() => conf.remove(), 1000);
+        }
+      });
+
+      // small extra: click on yes also does not move away
+    })();
+  </script>
+  <!-- tiny extra sparkle (static) -->
+  <div style="position:fixed; bottom:10px; left:10px; opacity:0.5; font-size:2rem;">💞</div>
+</body>
+</html>
